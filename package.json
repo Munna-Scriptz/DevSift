@@ -1,0 +1,38 @@
+{
+  "name": "devsift",
+  "version": "0.1.0",
+  "description": "Understand your codebase. Find what matters. A lightweight CLI that analyzes local development projects and prints a clean terminal report.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "devsift": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "cli",
+    "codebase",
+    "analyzer",
+    "project-analysis",
+    "dependencies",
+    "developer-tools",
+    "repository"
+  ],
+  "author": "DevSift Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.2",
+    "ora": "^9.0.0"
+  }
+}
