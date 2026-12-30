@@ -34,7 +34,7 @@ devsift
 ### Install from a local clone
 
 ```bash
-git clone <your-repo-url> devsift
+git clone https://github.com/Munna-Scriptz/DevSift
 cd devsift
 npm install
 npm link
