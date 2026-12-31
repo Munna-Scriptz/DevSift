@@ -1,6 +1,6 @@
 {
   "name": "devsift",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Understand your codebase. Find what matters. A lightweight CLI that analyzes local development projects and prints a clean terminal report.",
   "repository": {
     "type": "git",
