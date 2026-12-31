@@ -9,10 +9,10 @@
 A lightweight CLI tool to inspect development projects and generate structured terminal reports.
 
 [![npm version](https://img.shields.io/npm/v/devsift?style=flat-square)](https://www.npmjs.com/package/devsift)
+[![npm downloads](https://img.shields.io/npm/dt/devsift?style=flat-square)](https://www.npmjs.com/package/devsift)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Munna-Scriptz/DevSift?style=flat-square&logo=github)](https://github.com/Munna-Scriptz/DevSift/stargazers)
-[![GitHub issues](https://img.shields.io/github/issues/Munna-Scriptz/DevSift?style=flat-square)](https://github.com/Munna-Scriptz/DevSift/issues)
 [![Made by Munna-Scriptz](https://img.shields.io/badge/Made%20by-Munna--Scriptz-181717?style=flat-square&logo=github)](https://github.com/Munna-Scriptz)
 
 [Features](#features) · [Installation](#installation) · [Usage](#usage) · [Technologies](#supported-technologies) · [Contributing](#contributing)

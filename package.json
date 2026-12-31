@@ -2,6 +2,14 @@
   "name": "devsift",
   "version": "0.1.0",
   "description": "Understand your codebase. Find what matters. A lightweight CLI that analyzes local development projects and prints a clean terminal report.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Munna-Scriptz/DevSift.git"
+  },
+  "homepage": "https://github.com/Munna-Scriptz/DevSift#readme",
+  "bugs": {
+    "url": "https://github.com/Munna-Scriptz/DevSift/issues"
+  },
   "type": "module",
   "main": "src/index.js",
   "bin": {
