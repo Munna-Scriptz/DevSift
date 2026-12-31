@@ -1,45 +1,82 @@
+
+
+<div align="center">
+
 # DevSift
 
 **Understand your codebase. Find what matters.**
 
-DevSift is a lightweight, local-only command-line tool that inspects a development project and prints a clean terminal report: project metadata, detected technologies, statistics, dependency usage hints, large files, extension distribution, and a compact folder tree.
+A lightweight CLI tool to inspect development projects and generate structured terminal reports.
 
-No configuration, no network calls, and no changes to the project you analyze.
+[![npm version](https://img.shields.io/npm/v/devsift?style=flat-square)](https://www.npmjs.com/package/devsift)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js)](https://nodejs.org/)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Munna-Scriptz/DevSift?style=flat-square&logo=github)](https://github.com/Munna-Scriptz/DevSift/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/Munna-Scriptz/DevSift?style=flat-square)](https://github.com/Munna-Scriptz/DevSift/issues)
+[![Made by Munna-Scriptz](https://img.shields.io/badge/Made%20by-Munna--Scriptz-181717?style=flat-square&logo=github)](https://github.com/Munna-Scriptz)
+
+[Features](#features) · [Installation](#installation) · [Usage](#usage) · [Technologies](#supported-technologies) · [Contributing](#contributing)
+
+</div>
+
+---
+
+## Overview
+
+DevSift analyzes a project and generates a terminal report covering:
+
+- Project metadata and detected technologies
+- Programming languages and file distribution
+- Folder structure and project statistics
+- Production and development dependencies
+- Potentially unused dependencies
+- The 10 largest files
+
+**Local-first:** No network requests during analysis, no script execution, and no modifications to your project.
 
 ## Features
 
-- **Project detection** — name, description, package manager, project type, primary framework, relevant technologies, and programming languages.
-- **Folder structure analysis** — total files and folders, readable depth-limited tree, extension distribution, and important directories. Counts include all nested files even when the displayed tree is truncated.
-- **Dependency analysis** — production/development counts and conservative static checks for potentially unused packages.
-- **Large file detection** — the 10 largest files with human-readable sizes (Bytes, KB, MB, GB), using metadata-only `stat` calls.
-- **Polished terminal report** — subtle colors, consistent headings, and layout that adapts to narrow terminals.
-- **Cross-platform** — works on Windows, macOS, and Linux with Node.js 18+.
+| Feature | Description |
+| --- | --- |
+| Project Detection | Identifies project type, frameworks, languages, and package manager. |
+| Structure Analysis | Counts files and folders, detects important directories, and displays a folder tree. |
+| Dependency Analysis | Reports dependencies and potential unused packages through static analysis. |
+| Large File Detection | Finds the 10 largest files with human-readable sizes. |
+| File Statistics | Shows extension distribution and project composition. |
+| Terminal Report | Clean formatting, subtle colors, and responsive layouts. |
+| Cross-platform | Supports Windows, macOS, and Linux. |
 
 ## Installation
 
-### Run without installing
+**Run with npx**
 
 ```bash
 npx devsift
+```
+
+Analyze a specific project:
+
+```bash
 npx devsift ./my-project
 ```
 
-### Install globally
+**Install globally**
 
 ```bash
 npm install -g devsift
 devsift
 ```
 
-### Install from a local clone
+**Install from source**
 
 ```bash
-git clone https://github.com/Munna-Scriptz/DevSift
-cd devsift
+git clone https://github.com/Munna-Scriptz/DevSift.git
+cd DevSift
 npm install
 npm link
-devsift ./my-project
 ```
+
+> npm/npx may require internet access to download the package. Project analysis runs locally.
 
 ## Usage
 
@@ -47,34 +84,41 @@ devsift ./my-project
 # Analyze the current directory
 devsift
 
-# Analyze a specific directory (relative path)
+# Analyze a specific project
 devsift ./my-project
 
-# Analyze an absolute path (quote paths with spaces)
+# Analyze an absolute path
 devsift "C:/Users/Username/Desktop/my project"
 
-# Help and version
+# Display help and version
 devsift --help
 devsift --version
 ```
 
-DevSift never writes to or modifies the analyzed directory. Invalid or missing paths print a helpful error and exit with status code `1`.
+Invalid or missing paths produce a helpful error and exit with status code `1`.
 
-## Supported technologies
-
-Detected from `package.json` dependencies and root configuration files:
+## Supported Technologies
 
 | Category | Technologies |
 | --- | --- |
-| Frontend / full-stack | React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro |
+| Frontend | React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit, Astro |
 | Backend | Node.js, Express, NestJS, Fastify |
-| Tooling & libraries | Vite, TypeScript, Webpack, Tailwind CSS, React Router, Vue Router, Pinia, Redux Toolkit, TanStack Query, Axios, Zod, Mongoose, Prisma, Socket.IO, Jest, Vitest, Playwright, ESLint, Sass |
+| Build tools | Vite, TypeScript, Webpack |
+| Styling | Tailwind CSS, Sass |
+| State management | Redux Toolkit, Pinia |
+| Routing | React Router, Vue Router |
+| Data fetching | TanStack Query, Axios |
+| Database / ORM | Mongoose, Prisma |
+| Validation | Zod |
+| Real-time | Socket.IO |
+| Testing | Jest, Vitest, Playwright |
+| Code quality | ESLint |
 | Languages | JavaScript, TypeScript, Python, PHP, Go, Rust, Java, HTML, CSS |
-| Package managers | npm, pnpm, yarn, bun (inferred from lockfiles) |
+| Package managers | npm, pnpm, yarn, bun |
 
-A project can report several frameworks and tools at once (for example `React + Vite` or `Next.js + Express`). Undetectable fields show `Unknown`.
+Detection is based on `package.json` dependencies and root configuration files. Multiple frameworks and tools can be detected together.
 
-## Example output
+## Example Output
 
 ```text
   DevSift
@@ -109,12 +153,13 @@ POTENTIALLY UNUSED
 ─────────────────────────────────────
   left-pad
   unused-dev (dev)
+
   Static check only — verify before removing.
 
 LARGEST FILES
 ─────────────────────────────────────
-  src/data/large.json                                                 117 KB
-  package.json                                                        252 Bytes
+  src/data/large.json       117 KB
+  package.json              252 Bytes
 
 FILE DISTRIBUTION
 ─────────────────────────────────────
@@ -137,43 +182,55 @@ PROJECT STRUCTURE
   ✓ Analysis completed successfully.
 ```
 
-Values come from actual project analysis; your output will reflect your own files and packages.
+*Sample values are illustrative. Actual results depend on the analyzed project.*
 
-## How it works
+## How It Works
 
-1. **Structure scan** (`src/analyzers/structure.js`) traverses the target asynchronously with `fs.promises.readdir`, skipping ignored directories (`node_modules`, `.git`, `.next`, `.nuxt`, `.output`, `dist`, `build`, `coverage`, `.vercel`, `.cache`, `.turbo`) and all symlinks. It counts every eligible file, records extensions, and builds a tree limited to 3 levels.
-2. **Project detection** (`src/analyzers/project.js`, `src/utils/detect-framework.js`) parses `package.json` and root config files, checks lockfiles, and maps dependencies to known technologies.
-3. **Dependency analysis** (`src/analyzers/dependencies.js`) extracts ES module imports/exports, CommonJS `require`, dynamic `import()`, `require.resolve()`, CSS `@import`/`@use`, and quoted references in supported config files. Specifiers are normalized (scoped packages and subpaths included) and compared against declared packages. Node.js built-ins, relative paths, and `#aliases` are ignored.
-4. **Large files** (`src/analyzers/large-files.js`) uses `fs.promises.stat` only — file contents are never read to determine size.
-5. **Reporting** (`src/reporters/terminal.js`) formats the results with Commander, Chalk, and Ora. Analyzers run via `Promise.allSettled`, so a failure in one analyzer becomes a warning instead of aborting the report.
+DevSift uses five modular analyzers and reporting components:
 
-### Known limitations
+| Component | Responsibility |
+| --- | --- |
+| `structure.js` | Scans directories, counts files, and builds the folder tree. |
+| `project.js` | Detects project metadata and configuration. |
+| `dependencies.js` | Checks package references against declared dependencies. |
+| `large-files.js` | Finds large files using `fs.promises.stat`. |
+| `terminal.js` | Formats and displays the final report. |
 
-- **Potentially unused is a hint, not a verdict.** Static analysis cannot understand computed dynamic imports (`import(variable)`), `eval`, transitive imports, peer-dependency requirements, runtime plugins, or packages referenced only by tooling that isn't scanned. Aliases may hide real usage, and config-file string matching can miss unusual setups. Always verify before removing a dependency.
-- Only `package.json` dependencies are analyzed; Python, Go, Rust, Java, and PHP manifests are not parsed for dependencies.
-- Files larger than 512 KB are skipped during reference scanning; all files are still counted and included in large-file detection.
-- Symlinks (files and directories) are skipped entirely to prevent cycles and duplicate counting.
-- The displayed folder tree is limited to 3 levels and 40 lines; counts and large-file results cover the full tree.
-- Technology detection relies on a curated catalog of well-known packages and root config files, so uncommon packages show as `Unknown`.
-- Unreadable directories/files are skipped gracefully and produce no crash.
-- DevSift never executes scripts, installs packages, or modifies the target project.
+Analyzers run with `Promise.allSettled`, so an individual analyzer failure does not necessarily stop the entire report.
 
-## Development setup
+## Known Limitations
 
-Requires Node.js 18 or newer.
+- **Unused dependency detection is heuristic.** Dynamic imports, runtime plugins, `eval`, peer dependencies, and unscanned tooling can produce false positives.
+- Only `package.json` dependencies are analyzed. Other language-specific dependency manifests are not supported.
+- Files larger than 512 KB are skipped during dependency reference scanning, but are still counted and checked for size.
+- Symlinks are skipped to prevent cycles and duplicate counting.
+- The displayed tree is limited to 3 levels and 40 lines. Overall counts cover the full eligible tree.
+- Technology detection relies on a curated catalog. Unrecognized technologies may appear as `Unknown`.
+- Unreadable files and directories are skipped gracefully.
+
+**Always verify potentially unused dependencies before removing them.**
+
+## Development
+
+**Requirements:** Node.js 18+ and npm.
 
 ```bash
-git clone <your-repo-url> devsift
-cd devsift
+git clone https://github.com/Munna-Scriptz/DevSift.git
+cd DevSift
 npm install
-npm start          # analyze the current directory
-npm start ./sample # analyze another directory
 ```
 
-### Project structure
+Run locally:
+
+```bash
+npm start
+npm start ./sample
+```
+
+### Project Structure
 
 ```text
-devsift/
+DevSift/
 ├── src/
 │   ├── analyzers/
 │   │   ├── project.js
@@ -183,40 +240,51 @@ devsift/
 │   ├── reporters/
 │   │   └── terminal.js
 │   ├── utils/
-│   │   ├── ignore.js
-│   │   ├── format-size.js
-│   │   ├── detect-framework.js
-│   │   └── file-extensions.js
 │   ├── cli.js
 │   └── index.js
 ├── test/
-│   ├── project.test.js
-│   ├── structure.test.js
-│   └── dependencies.test.js
 ├── package.json
 ├── README.md
-├── LICENSE
-└── .gitignore
+└── LICENSE
 ```
 
 ### Testing
 
-Tests use the built-in `node:test` runner and isolated temporary directories:
+Uses Node.js's built-in `node:test` runner.
 
 ```bash
+# Run all tests
 npm test
-```
 
-To run a single test file:
-
-```bash
+# Run a specific test
 node --test test/structure.test.js
 ```
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep changes small, focused, and consistent with the existing modular structure. Add or update `node:test` cases for behavior changes, and run `npm test` before submitting. Please do not add AI features, network services, or automatic dependency removal — DevSift is intentionally local and minimal.
+Contributions, bug reports, and suggestions are welcome.
+
+1. Fork the repository.
+2. Create a branch for your changes.
+3. Make your changes and add or update tests.
+4. Run `npm test`.
+5. Submit a pull request.
+
+Keep contributions focused and consistent with the existing architecture. DevSift is intentionally local and minimal; avoid adding network services, AI features, or automatic dependency removal.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+**Made by [Munna-Scriptz](https://github.com/Munna-Scriptz)**
+
+[⭐ Give DevSift a star on GitHub](https://github.com/Munna-Scriptz/DevSift)
+
+Found it useful? A star helps the project reach more developers.
+
+</div>
+
